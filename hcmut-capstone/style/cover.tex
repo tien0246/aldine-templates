@@ -1,0 +1,37 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=4pt] ($(current page.north west)+(0.4in,-0.5in)$)
+    rectangle ($(current page.south east)+(-0.4in,0.5in)$);
+  \draw[line width=1.5pt] ($(current page.north west)+(0.45in,-0.55in)$)
+    rectangle ($(current page.south east)+(-0.45in,0.55in)$);
+\end{tikzpicture}
+\begin{singlespace}
+\centering
+\vspace*{-5mm}
+{\fontsize{12}{14}\selectfont\bfseries
+\Institution\par\vspace{2mm}
+\University\par\vspace{2mm}
+\Faculty\par}
+\vspace{19mm}
+\includegraphics[width=4cm]{images/hcmut.png}\par
+\vspace{17mm}
+{\fontsize{15}{18}\selectfont\bfseries\MakeUppercase{\ReportType}\par}
+\vspace{16mm}
+{\setstretch{1.5}\fontsize{18}{25}\selectfont\bfseries\MakeUppercase{\ReportTitle}\par}
+\vspace{4mm}
+{\fontsize{14}{18}\selectfont\ReportText{Major}{Ngành}: \Major\par}
+\vfill
+{\fontsize{14}{18}\selectfont
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash\bfseries}p{49mm}Y@{}}
+\ReportText{SUPERVISOR}{GV HƯỚNG DẪN}: & \Supervisor\\
+\multicolumn{2}{c}{\textbf{* * *}}\\
+\ifdefempty{\Instructor}{}{\ReportText{INSTRUCTOR(S)}{GV HỖ TRỢ}: & \Instructor\\}
+\ReportText{STUDENT}{SINH VIÊN}: & \ReportAuthor\ifdefempty{\StudentID}{}{ (\StudentID)}\\
+\end{tabularx}\par}
+\vspace{17mm}
+{\fontsize{15}{18}\selectfont\ReportLocation, \ReportDate\par}
+\vspace{5mm}
+\end{singlespace}
+\end{titlepage}

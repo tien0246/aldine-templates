@@ -1,0 +1,203 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T5]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{lmodern}
+\usepackage{CJKutf8}
+\makeatletter
+\input{c70gbsn.fd}
+\input{c70bsmi.fd}
+\makeatother
+\DeclareFontShape{C70}{gbsn}{m}{it}{<->ssub*gbsn/m/n}{}
+\DeclareFontShape{C70}{gbsn}{m}{sl}{<->ssub*gbsn/m/n}{}
+\DeclareFontShape{C70}{gbsn}{bx}{it}{<->ssub*gbsn/bx/n}{}
+\DeclareFontShape{C70}{gbsn}{bx}{sl}{<->ssub*gbsn/bx/n}{}
+\DeclareFontShape{C70}{bsmi}{m}{it}{<->ssub*bsmi/m/n}{}
+\DeclareFontShape{C70}{bsmi}{m}{sl}{<->ssub*bsmi/m/n}{}
+\DeclareFontShape{C70}{bsmi}{bx}{it}{<->ssub*bsmi/bx/n}{}
+\DeclareFontShape{C70}{bsmi}{bx}{sl}{<->ssub*bsmi/bx/n}{}
+\usepackage{microtype}
+\DeclareMicrotypeSet{report-protrusion}{encoding={T1,T5,OT1,TS1},family={rm*}}
+\UseMicrotypeSet[protrusion]{report-protrusion}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[a4paper,top=25mm,bottom=25mm,left=30mm,right=20mm,
+  headheight=16pt,headsep=9mm,footskip=12mm]{geometry}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{array,multirow,tabularx,booktabs,longtable,hhline}
+\usepackage{ragged2e}
+\usepackage{siunitx}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\reporttableformat}{\small\setstretch{1.1}%
+  \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font={small,stretch=1.1},labelfont=bf,
+  labelsep=period,justification=RaggedRight,singlelinecheck=true}
+\captionsetup*[table]{position=top,skip=6pt}
+\captionsetup*[figure]{position=bottom,skip=6pt}
+\usepackage{listings}
+\captionsetup*[lstlisting]{position=bottom,skip=6pt}
+\usepackage{verbatim,fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.pathreplacing,
+  backgrounds,calc,positioning,fit,shapes.geometric,shapes.multipart,shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@dottedtocline}{\rightskip \@tocrmarg \parfillskip -\rightskip}{\rightskip \@tocrmarg plus 1fil\parfillskip -\@tocrmarg}{}{}
+\patchcmd{\l@chapter}{\vskip 1.0em \@plus\p@}{\vskip .45em \@plus\p@}{}{}
+\makeatother
+\usepackage{enumitem}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt}
+\usepackage{csquotes}
+\DeclareQuoteGlyph{T5}{13}
+\DeclareQuoteGlyph{T5}{14}
+\DeclareQuoteGlyph{T5}{15}
+\DeclareQuoteGlyph{T5}{16}
+\DeclareQuoteGlyph{T5}{17}
+\DeclareQuoteGlyph{T5}{18}
+\DeclareQuoteGlyph{T5}{19}
+\DeclareQuoteGlyph{T5}{20}
+\DeclareQuoteGlyph{T5}{34}
+\DeclareQuoteGlyph{T5}{39}
+\DeclareQuoteGlyph{T5}{96}
+\usepackage[backend=biber,style=ieee,sorting=none,autolang=none,
+  bibencoding=utf8]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\DeclareFieldFormat{sentencecase}{#1}
+\addbibresource{references.bib}
+\IfFileExists{zotero.bib}{\addbibresource{zotero.bib}}{}
+\AtBeginBibliography{\fontencoding{T5}\selectfont\small\setstretch{1.1}}
+\setlength{\bibitemsep}{3pt}
+\usepackage{acro}
+\usepackage[nottoc,notbib]{tocbibind}
+\usepackage[Glenn]{fncychap}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode,pdfpagelabels,bookmarksnumbered=true]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\renewcommand{\chapterautorefname}{Chapter}
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\subsubsectionautorefname}{Section}
+\renewcommand{\lstlistlistingname}{List of Listings}
+\crefname{lstlisting}{Listing}{Listings}
+\Crefname{lstlisting}{Listing}{Listings}
+\newcommand{\cliflag}[1]{\texttt{-{}-#1}}
+\newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}}
+\DeclareRobustCommand{\zhHans}[1]{{\CJKfamily{gbsn}#1}}
+\DeclareRobustCommand{\zhHant}[1]{{\CJKfamily{bsmi}#1}}
+\pdfstringdefDisableCommands{\def\zhHans#1{#1}\def\zhHant#1{#1}}
+\newcommand{\ReportText}[2]{\iflanguage{vietnamese}{#2}{#1}}
+\newcommand{\ReportApplyLanguage}{%
+  \selectlanguage{\ReportLanguage}%
+  \fontencoding{T5}\selectfont%
+  \renewcommand{\encodingdefault}{T5}%
+  \renewcommand{\contentsname}{\ReportText{Contents}{Mục lục}}%
+  \renewcommand{\listfigurename}{\ReportText{List of Figures}{Danh mục hình}}%
+  \renewcommand{\listtablename}{\ReportText{List of Tables}{Danh mục bảng}}%
+  \renewcommand{\figurename}{\ReportText{Figure}{Hình}}%
+  \renewcommand{\tablename}{\ReportText{Table}{Bảng}}%
+  \renewcommand{\chaptername}{\ReportText{Chapter}{Chương}}%
+  \renewcommand{\appendixname}{\ReportText{Appendix}{Phụ lục}}%
+  \renewcommand{\lstlistingname}{\ReportText{Listing}{Đoạn mã}}%
+  \renewcommand{\lstlistlistingname}{\ReportText{List of Listings}{Danh mục đoạn mã}}%
+  \renewcommand{\chapterautorefname}{\ReportText{Chapter}{Chương}}%
+  \renewcommand{\sectionautorefname}{\ReportText{Section}{Mục}}%
+  \renewcommand{\subsectionautorefname}{\sectionautorefname}%
+  \renewcommand{\figureautorefname}{\figurename}%
+  \renewcommand{\tableautorefname}{\tablename}%
+  \iflanguage{vietnamese}{%
+    \crefname{chapter}{chương}{các chương}\Crefname{chapter}{Chương}{Các chương}%
+    \crefname{section}{mục}{các mục}\Crefname{section}{Mục}{Các mục}%
+    \crefname{subsection}{tiểu mục}{các tiểu mục}\Crefname{subsection}{Tiểu mục}{Các tiểu mục}%
+    \crefname{figure}{hình}{các hình}\Crefname{figure}{Hình}{Các hình}%
+    \crefname{table}{bảng}{các bảng}\Crefname{table}{Bảng}{Các bảng}%
+    \crefname{equation}{phương trình}{các phương trình}\Crefname{equation}{Phương trình}{Các phương trình}%
+    \crefname{lstlisting}{đoạn mã}{các đoạn mã}\Crefname{lstlisting}{Đoạn mã}{Các đoạn mã}%
+  }{}%
+}
+
+\definecolor{lstbg}{gray}{0.95}
+\definecolor{lstnum}{gray}{0.45}
+\definecolor{lststr}{rgb}{0.40,0.12,0.50}
+\definecolor{lstkey}{rgb}{0.05,0.20,0.48}
+\definecolor{lstcom}{rgb}{0.12,0.35,0.20}
+\definecolor{lsttype}{rgb}{0.45,0.24,0.05}
+
+\lstdefinestyle{vdbase}{
+  backgroundcolor=\color{lstbg},
+  basicstyle=\setstretch{1}\ttfamily\footnotesize,
+  keywordstyle=\color{lstkey},
+  keywordstyle=[2]\color{lsttype},
+  stringstyle=\color{lststr},
+  commentstyle=\color{lstcom},
+  numbers=left,
+  numberstyle=\tiny\color{lstnum},
+  numbersep=6pt,
+  xleftmargin=1.2em,
+  framexleftmargin=1.2em,
+  frame=tb,
+  rulecolor=\color{black!25},
+  framerule=0.4pt,
+  captionpos=b,
+  aboveskip=0.8\baselineskip,
+  belowskip=0.4\baselineskip,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  showstringspaces=false,
+  keepspaces=true,
+  tabsize=2,
+  upquote=true,
+}
+
+\lstdefinelanguage{Dockerfile}{
+  morekeywords={FROM, AS, RUN, COPY, ENV, ARG, WORKDIR, ENTRYPOINT, CMD},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+}
+
+\lstdefinelanguage{JSON}{
+  morestring=[b]",
+  literate={:}{{\color{lstkey}{:}}}1 {,}{{\color{lstkey}{,}}}1,
+}
+
+\lstdefinestyle{jsonCode}{style=vdbase, language=JSON}
+\lstdefinestyle{pythonCode}{style=vdbase, language=Python,
+  morekeywords=[2]{str, int, float, bool, list, tuple, dict, Literal, Field}}
+\lstdefinestyle{dockerCode}{style=vdbase, language=Dockerfile}
+\lstdefinestyle{bashCode}{style=vdbase, language=bash, morekeywords={python, make}}
+\lstdefinestyle{cCode}{style=vdbase, language=C}
+\lstdefinestyle{treeCode}{style=vdbase, morecomment=[l]{\#}}
+
+
+\lstset{style=vdbase}
+
+\tikzset{
+  block/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, minimum height=8mm, font=\small},
+  decision/.style={block, diamond, aspect=2},
+  flow/.style={-{Stealth[length=2mm]}, semithick}
+}

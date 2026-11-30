@@ -1,6 +1,6 @@
 {
-  "name": "HCMUT CSE — Academic Thesis · Zotero / EN–VI–中文",
-  "description": "pdfLaTeX engineering thesis; English, Vietnamese, simplified/traditional Chinese, IEEE citations and Aldine Zotero sync.",
+  "name": "HCMUT CSE — Academic Report",
+  "description": "General academic report, pdfLaTeX, English/Vietnamese, Zotero, inline Chinese.",
   "category": "Theses",
   "order": 10
 }
