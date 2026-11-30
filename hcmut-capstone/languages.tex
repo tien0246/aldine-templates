@@ -1,0 +1,54 @@
+% Language configuration for pdfLaTeX. Keep this separate from the visual style.
+\chardef\ReportLangIndex=0
+\ifdefstring{\ReportLanguage}{vi}{\chardef\ReportLangIndex=1}{}
+\ifdefstring{\ReportLanguage}{zh}{\chardef\ReportLangIndex=2}{}
+\ifdefstring{\ReportLanguage}{zh-Hant}{\chardef\ReportLangIndex=3}{}
+\newcommand{\ReportText}[4]{\ifcase\ReportLangIndex #1\or #2\or #3\or #4\fi}
+\newcommand{\ReportChineseFamily}{gbsn}
+\ifnum\ReportLangIndex=3 \renewcommand{\ReportChineseFamily}{bsmi}\fi
+\ifdefstring{\ChineseFontPreference}{auto}{}{\renewcommand{\ReportChineseFamily}{\ChineseFontPreference}}
+% Local font switching, including in headings, captions and TOC.
+\DeclareRobustCommand{\zhHans}[1]{{\CJKfamily{gbsn}#1}}
+\DeclareRobustCommand{\zhHant}[1]{{\CJKfamily{bsmi}#1}}
+\DeclareRobustCommand{\viText}[1]{\foreignlanguage{vietnamese}{#1}}
+\DeclareRobustCommand{\enText}[1]{\foreignlanguage{english}{#1}}
+\pdfstringdefDisableCommands{\def\zhHans#1{#1}\def\zhHant#1{#1}\def\viText#1{#1}\def\enText#1{#1}}
+\newcommand{\ReportReferencesName}{\ReportText{References}{Tài liệu tham khảo}{参考文献}{參考文獻}}
+\newcommand{\ReportApplyLanguage}{%
+  \ifnum\ReportLangIndex=1 \selectlanguage{vietnamese}\else\selectlanguage{english}\fi
+  \renewcommand{\chaptername}{\ReportText{Chapter}{Chương}{第}{第}}%
+  \renewcommand{\appendixname}{\ReportText{Appendix}{Phụ lục}{附录}{附錄}}%
+  \renewcommand{\contentsname}{\ReportText{Contents}{Mục lục}{目录}{目錄}}%
+  \renewcommand{\listfigurename}{\ReportText{List of Figures}{Danh mục hình}{插图目录}{插圖目錄}}%
+  \renewcommand{\listtablename}{\ReportText{List of Tables}{Danh mục bảng}{表格目录}{表格目錄}}%
+  \renewcommand{\figurename}{\ReportText{Figure}{Hình}{图}{圖}}%
+  \renewcommand{\tablename}{\ReportText{Table}{Bảng}{表}{表}}%
+  \renewcommand{\lstlistingname}{\ReportText{Listing}{Đoạn mã}{代码}{程式碼}}%
+  \renewcommand{\lstlistlistingname}{\ReportText{List of Listings}{Danh mục đoạn mã}{代码目录}{程式碼目錄}}%
+  \renewcommand{\chapterautorefname}{\ReportText{Chapter}{Chương}{章}{章}}%
+  \renewcommand{\sectionautorefname}{\ReportText{Section}{Mục}{节}{節}}%
+  \renewcommand{\subsectionautorefname}{\sectionautorefname}%
+  \renewcommand{\figureautorefname}{\figurename}%
+  \renewcommand{\tableautorefname}{\tablename}%
+  \crefname{chapter}{\ReportText{chapter}{chương}{章}{章}}{\ReportText{chapters}{các chương}{章}{章}}%
+  \Crefname{chapter}{\ReportText{Chapter}{Chương}{章}{章}}{\ReportText{Chapters}{Các chương}{章}{章}}%
+  \crefname{section}{\ReportText{section}{mục}{节}{節}}{\ReportText{sections}{các mục}{节}{節}}%
+  \Crefname{section}{\ReportText{Section}{Mục}{节}{節}}{\ReportText{Sections}{Các mục}{节}{節}}%
+  \crefname{subsection}{\ReportText{subsection}{tiểu mục}{小节}{小節}}{\ReportText{subsections}{các tiểu mục}{小节}{小節}}%
+  \Crefname{subsection}{\ReportText{Subsection}{Tiểu mục}{小节}{小節}}{\ReportText{Subsections}{Các tiểu mục}{小节}{小節}}%
+  \crefname{equation}{\ReportText{equation}{phương trình}{公式}{公式}}{\ReportText{equations}{các phương trình}{公式}{公式}}%
+  \Crefname{equation}{\ReportText{Equation}{Phương trình}{公式}{公式}}{\ReportText{Equations}{Các phương trình}{公式}{公式}}%
+  \crefname{figure}{\figurename}{\ReportText{figures}{các hình}{图}{圖}}%
+  \Crefname{figure}{\figurename}{\ReportText{Figures}{Các hình}{图}{圖}}%
+  \crefname{table}{\tablename}{\ReportText{tables}{các bảng}{表}{表}}%
+  \Crefname{table}{\tablename}{\ReportText{Tables}{Các bảng}{表}{表}}%
+  \crefname{lstlisting}{\lstlistingname}{\lstlistingname}%
+  \Crefname{lstlisting}{\lstlistingname}{\lstlistingname}%
+}
+
+\newif\ifReportInAppendix
+% Chinese chapter numbers read 第1章, rather than 第 1.
+\newcommand{\ReportChapterLabel}{%
+  \ifnum\ReportLangIndex>1
+    \ifnum\value{chapter}>0 \ifReportInAppendix \appendixname\space\thechapter\else 第\thechapter 章\fi\fi
+  \else\chaptertitlename\space\thechapter\fi}

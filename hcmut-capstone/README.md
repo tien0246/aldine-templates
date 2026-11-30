@@ -1,0 +1,37 @@
+# HCMUT CSE — Academic Capstone / Thesis
+
+## Start here
+
+1. Open `metadata.tex`. Fill the title, author, student ID, supervisor, optional instructor, major, date and keywords. Aldine pre-fills the title, author (if available) and year when creating a project from the gallery.
+2. Replace the prompts in `contents/`. The seven chapters follow the original capstone's structure; rename or remove chapters as appropriate in `main.tex` and the chapter files.
+3. Replace the example acronym in `acronym.tex` and the example bibliographic entry in `references.bib`. Remove the sample citation, figure, equation, listing and dummy metrics or replace them with actual research material. None of the example results are evidence.
+4. Turn off unused preliminary lists or enable the appendix using the switches in `metadata.tex`.
+5. Typeset `main.tex` using pdfLaTeX with Biber (latexmk). Locally use `make` or `latexmk -pdf main.tex`. Do not run BibTeX for this template.
+
+## Files and conventions
+
+- `style.tex`: page layout, typography, heading hierarchy, captions, tables, citations, cross-references and PDF navigation.
+- `front.tex`: editable HCMUT cover, including optional double rule. Preserve institution-required cover elements if your faculty specifies them.
+- `code_listing.tex`: reusable Python, C, JSON, QL, Dockerfile and shell styles. Long listings may break over pages. Keep listings ASCII or configure Unicode mappings explicitly.
+- `figures.tex`: original reusable TikZ diagram vocabulary, with distinct shapes and restrained colors. `figs/workflow.tex` is a sample.
+- `contents/`: declaration, acknowledgements, abstract, preliminary lists, seven chapters and an optional appendix.
+
+Use `\label` immediately after `\caption` and after section headings. Use `\cref`/`\Cref` for numbered objects, `\cite` for IEEE numeric citations, `\ac` for acronym first use, `\acs` for short forms. Put table captions above and figure/listing captions below. Use `booktabs` horizontal rules and `siunitx` S columns for decimal alignment; `Y` and `L{width}` give ragged-right text columns. Avoid vertical table rules, manual line breaks in prose, and `[H]` unless genuinely necessary. Prefer `[htbp]` floats, vector figures, and short self-contained captions. Keep diagram labels legible at final size.
+
+The default is an English, one-sided A4 engineering report (12 pt Latin Modern, 1.5 body line spacing, 30/20 mm left/right and 25 mm top/bottom margins). It is a house style based on the supplied project and common academic conventions, not an official certified HCMUT, IEEE thesis, or universal international standard. Check faculty submission rules, particularly cover layout, required declarations, font, margins, bibliography, and language. Vietnamese and Chinese support is now configured (see v1.1 below).
+
+Before submission: replace all prompts and sample content, verify sources and claims, compile until references stabilize, inspect the PDF for overfull boxes, figure legibility, numbering, and links. PDF metadata is populated from `metadata.tex`.
+
+## v1.1 — Vietnamese, Chinese and Zotero (pdfLaTeX)
+
+**Compiler**: pdfLaTeX + Biber, UTF-8 (prefer NFC). Aldine's default medium image currently excludes CJK. Set `ALDINE_TEXLIVE=-full` in the deployment `.env`, pull and recreate the compiler with the existing Compose configuration. If maintaining a derived upstream TeX Live compiler, install `collection-langcjk collection-langchinese vntex babel-vietnamese lm` in the image (do not install packages into each project). `kpsewhich CJKutf8.sty`, `kpsewhich c70gbsn.fd`, `kpsewhich c70bsmi.fd`, `kpsewhich t5enc.def`, `kpsewhich vietnamese.ldf` and `biber --version` should all succeed. For Debian system TeX Live, install the corresponding `texlive-lang-chinese`, `texlive-lang-cjk`, `texlive-lang-other` packages plus the existing report dependencies.
+
+**Language**: in `metadata.tex`, set `\newcommand{\ReportLanguage}{en}` to `en`, `vi`, `zh` or `zh-Hant`. The cover labels, fixed list titles, chapter/section skeleton, headings and selected cross-references change. Editable instructions remain English; replace them with your report prose. Bibliography uses IEEE and English field labels in every language (intentional). Institutional Chinese names are descriptive translations, not verified official translations. Check your submission rules.
+
+**Writing**: Vietnamese is supported directly in all modes with Latin Modern and T5 encoding. Use `\viText{...}` and `\enText{...}` to switch Babel language locally if needed. Chinese characters can be entered directly using the selected default Chinese font family (gbsn for simplified, bsmi for traditional; override `\ChineseFontPreference` if needed). For mixed scripts, use `\zhHans{简体中文}` or `\zhHant{繁體中文}` in prose, metadata, headings and captions. Fonts are Arphic Song/Ming, not system fonts. Chinese fonts remain upright in Latin italic contexts; bold uses CJK's simulated bold. Very rare CJK characters, supplementary-plane characters, emoji and arbitrary Unicode are not guaranteed by pdfLaTeX or these fonts. Use a supported character/font or switch engines if a required character has no glyph. Chinese line breaking and punctuation are handled by CJK, not full modern CTeX typography. Use short optional titles for long TOC entries if necessary (`\section[Short title]{Long title}`). `listings` remains ASCII by default; Unicode code comments need explicit mappings/escape regions or external code rendering.
+
+**Zotero**: `zotero.bib` is reserved for Aldine sync; initially comments only. The template loads it if present, and loads `references.bib` separately. Open the Zotero/Cite panel (or command palette, Zotero: import or cite from your library), connect Zotero, select a collection or library and sync to `zotero.bib` at the same level as `main.tex`. If Aldine refuses to reuse the placeholder file, delete the empty placeholder and sync to create it; the template still compiles without it. If your Aldine version chooses another filename, adjust the resource line in `style.tex`; avoid adding a second registration for the same file. Insert citations using Aldine autocomplete or `\cite{actual_key}`. Sync again when library items change. Do not edit the synced file directly and do not duplicate citation keys across the two databases. Do not copy credentials into the template. Biber accepts UTF-8 Zotero entries; numeric citations share one IEEE bibliography in order of first citation.
+
+For a traditional-Chinese source in an otherwise simplified document, put `\addtocategory{traditionalChinese}{actual-key}` in `bibliography_config.tex`. Use `\addtocategory{simplifiedChinese}{actual-key}` for the reverse. Explicit categories override the document font. The template also tries to identify traditional Chinese from langid `zh-TW`, `zh-Hant`, or `chinese-traditional`, but Zotero may export only `chinese` or omit language, so use the key override when required. No changes to Zotero's generated `.bib` are necessary. Use ASCII citation keys for portability. Unicode bibliography data, including Chinese author names, titles, and Vietnamese diacritics, was tested with Biber. The supplied GitHub file's two online-entry formats were tested using their relevant bibliographic fields; personal Zotero data is not shipped.
+
+References: https://aldine.dev/zotero-latex/ ; https://github.com/trahloff/Aldine/blob/main/apps/compiler/Dockerfile ; https://www.overleaf.com/learn/latex/Chinese_ ; https://ctan.org/pkg/vntex .

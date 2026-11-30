@@ -1,0 +1,52 @@
+% !TeX program = pdflatex
+% Start with metadata.tex, then replace the prompts in contents/.
+\documentclass[a4paper,12pt,oneside]{report}
+\input{metadata}
+\input{style}
+\input{languages}
+\input{bibliography_config}
+\input{code_listing}
+\input{figures}
+\input{acronym}
+
+\begin{document}
+% One document-wide CJK context: raw Chinese also works in .bbl and TOC.
+\begin{CJK}{UTF8}{\ReportChineseFamily}
+\ReportApplyLanguage
+\hypersetup{pdftitle={\ReportTitle},pdfauthor={\ReportAuthor},pdfsubject={\ReportType},pdfkeywords={\ReportKeywords}}
+\hypersetup{pageanchor=false}
+\newgeometry{top=25mm,bottom=25mm,left=25mm,right=25mm}
+\input{front}
+\restoregeometry
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\pagestyle{plain}
+\ifdeclaration\input{contents/declaration}\fi
+\ifacknowledgements\input{contents/acknowledgements}\fi
+\input{contents/abstract}
+\acresetall
+\clearpage
+\begin{singlespace}
+\tableofcontents
+\input{contents/list_of_things}
+\end{singlespace}
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{contents/1_introduction}
+\input{contents/2_background}
+\input{contents/3_related_work}
+\input{contents/4_methodology}
+\input{contents/5_implementation}
+\input{contents/6_evaluation}
+\input{contents/7_conclusion}
+\clearpage
+\printbibliography[heading=bibintoc,title={\ReportReferencesName}]
+\ifappendices
+  \appendix\ReportInAppendixtrue
+  \input{contents/appendix}
+\fi
+\clearpage
+\end{CJK}
+\end{document}

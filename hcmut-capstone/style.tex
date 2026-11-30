@@ -1,0 +1,139 @@
+% Academic typography and shared layout. Edit metadata.tex for project details.
+\usepackage[utf8]{inputenc}
+\usepackage[T1,T5]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{lmodern}
+\usepackage{CJKutf8}
+% Song/Ming Chinese characters stay upright in italic Latin contexts.
+% Load font definitions before declaring the intentional substitutions.
+\makeatletter
+\input{c70gbsn.fd}
+\input{c70bsmi.fd}
+\makeatother
+\DeclareFontShape{C70}{gbsn}{m}{it}{<->ssub*gbsn/m/n}{}
+\DeclareFontShape{C70}{gbsn}{m}{sl}{<->ssub*gbsn/m/n}{}
+\DeclareFontShape{C70}{gbsn}{bx}{it}{<->ssub*gbsn/bx/n}{}
+\DeclareFontShape{C70}{gbsn}{bx}{sl}{<->ssub*gbsn/bx/n}{}
+\DeclareFontShape{C70}{bsmi}{m}{it}{<->ssub*bsmi/m/n}{}
+\DeclareFontShape{C70}{bsmi}{m}{sl}{<->ssub*bsmi/m/n}{}
+\DeclareFontShape{C70}{bsmi}{bx}{it}{<->ssub*bsmi/bx/n}{}
+\DeclareFontShape{C70}{bsmi}{bx}{sl}{<->ssub*bsmi/bx/n}{}
+\usepackage{microtype}
+% T5 Latin Modern Roman has a protrusion profile; T5 sans/mono do not.
+\DeclareMicrotypeSet{report-protrusion}{encoding={T1,T5,OT1,TS1},family={rm*}}
+\UseMicrotypeSet[protrusion]{report-protrusion}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[a4paper,top=25mm,bottom=25mm,left=30mm,right=20mm,
+  headheight=16pt,headsep=9mm,footskip=12mm]{geometry}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{array,multirow,tabularx,booktabs,longtable,hhline}
+\usepackage{ragged2e}
+\usepackage{siunitx}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\reporttableformat}{\small\setstretch{1.1}%
+  \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font={small,stretch=1.1},labelfont=bf,
+  labelsep=period,justification=RaggedRight,singlelinecheck=true}
+\captionsetup[table]{position=top,skip=6pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
+\usepackage{listings}
+\captionsetup[lstlisting]{position=bottom,skip=6pt}
+\usepackage{verbatim,fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.pathreplacing,
+  backgrounds,calc,positioning,fit,shapes.geometric,shapes.multipart,shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{etoolbox}
+% Compact chapter entries without changing the normal heading spacing.
+\makeatletter
+% Ragged-right continuation lines prevent excessive word/CJK spacing in TOC.
+\patchcmd{\@dottedtocline}{\rightskip \@tocrmarg \parfillskip -\rightskip}{\rightskip \@tocrmarg plus 1fil\parfillskip -\@tocrmarg}{}{}
+\patchcmd{\l@chapter}{\vskip 1.0em \@plus\p@}{\vskip .45em \@plus\p@}{}{}
+\makeatother
+\usepackage{enumitem}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt}
+\usepackage{csquotes}
+% T5 quote slots match T1 (vntex t5enc.def).
+\DeclareQuoteGlyph{T5}{13}
+\DeclareQuoteGlyph{T5}{14}
+\DeclareQuoteGlyph{T5}{15}
+\DeclareQuoteGlyph{T5}{16}
+\DeclareQuoteGlyph{T5}{17}
+\DeclareQuoteGlyph{T5}{18}
+\DeclareQuoteGlyph{T5}{19}
+\DeclareQuoteGlyph{T5}{20}
+\DeclareQuoteGlyph{T5}{34}
+\DeclareQuoteGlyph{T5}{39}
+\DeclareQuoteGlyph{T5}{96}
+\usepackage[backend=biber,style=ieee,sorting=none,autolang=none,
+  bibencoding=utf8]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+% Manual bibliography and the Aldine-managed Zotero file are independent.
+\addbibresource{references.bib}
+\IfFileExists{zotero.bib}{\addbibresource{zotero.bib}}{}
+\DeclareBibliographyCategory{traditionalChinese}
+\DeclareBibliographyCategory{simplifiedChinese}
+\AtEveryBibitem{%
+  \ifcategory{traditionalChinese}{\CJKfamily{bsmi}}{%
+    \ifcategory{simplifiedChinese}{\CJKfamily{gbsn}}{%
+      \ifboolexpr{test {\iffieldequalstr{langid}{zh-TW}} or
+        test {\iffieldequalstr{langid}{zh-Hant}} or
+        test {\iffieldequalstr{langid}{chinese-traditional}}}
+        {\CJKfamily{bsmi}}{}% 
+    }% 
+  }% 
+}
+\AtBeginBibliography{\small\setstretch{1.1}}
+\setlength{\bibitemsep}{3pt}
+\usepackage{acro}
+\usepackage[nottoc,notbib]{tocbibind}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\normalfont\bfseries\setstretch{1}}%
+  {\large\ReportChapterLabel}{7pt}{\Huge}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\Huge\bfseries\setstretch{1}}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 1pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{4pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\ReportChapterLabel}{} }
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode,pdfpagelabels,bookmarksnumbered=true]{hyperref}
+% PDF metadata is set inside the Unicode CJK environment in main.tex.
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\renewcommand{\chapterautorefname}{Chapter}
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\subsubsectionautorefname}{Section}
+\renewcommand{\lstlistlistingname}{List of Listings}
+\crefname{lstlisting}{Listing}{Listings}
+\Crefname{lstlisting}{Listing}{Listings}
+\newcommand{\cliflag}[1]{\texttt{-{}-#1}}
+% Unnumbered preliminary chapters: consistent bookmarks and TOC entries.
+\newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}}

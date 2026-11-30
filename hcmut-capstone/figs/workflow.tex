@@ -1,0 +1,7 @@
+\begin{tikzpicture}[node distance=10mm]
+  \node[vddata,minimum width=29mm] (input) {Input};
+  \node[vdbox,minimum width=36mm,right=of input] (process) {Processing};
+  \node[vdgood,minimum width=29mm,right=of process] (output) {Output};
+  \draw[vdarrow] (input) -- (process);
+  \draw[vdarrow] (process) -- (output);
+\end{tikzpicture}

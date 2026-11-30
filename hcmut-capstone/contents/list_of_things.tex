@@ -1,0 +1,13 @@
+\iflistfigures\clearpage\listoffigures\fi
+\iflisttables\clearpage\listoftables\fi
+\iflistlistings
+  \clearpage\phantomsection
+  \addcontentsline{toc}{chapter}{\lstlistlistingname}
+  \lstlistoflistings
+\fi
+\iflistabbreviations
+  \frontchapter{\ReportText{List of Abbreviations}{Danh mục từ viết tắt}{缩略语表}{縮略語表}}
+  \begin{singlespace}
+  \printacronyms[heading=none,template=tabular]
+  \end{singlespace}
+\fi
