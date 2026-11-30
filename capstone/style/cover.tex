@@ -25,12 +25,23 @@
 \vfill
 {\fontsize{14}{18}\selectfont
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash\bfseries}p{49mm}Yr@{}}
-SUPERVISOR: & \multicolumn{2}{>{\RaggedRight\arraybackslash}p{\dimexpr\textwidth-49mm-2\tabcolsep\relax}@{}}{\Supervisor}\\
-\multicolumn{3}{c}{\textbf{* * *}}\\
-\ifdefempty{\Instructor}{}{INSTRUCTOR(S): & \multicolumn{2}{>{\RaggedRight\arraybackslash}p{\dimexpr\textwidth-49mm-2\tabcolsep\relax}@{}}{\Instructor}\\}
-\ReportStudentRows
-\end{tabularx}\par}
+\setlength{\CoverNameWidth}{0pt}
+\ReportStudentNames
+\ifdim\CoverNameWidth>75mm\setlength{\CoverNameWidth}{75mm}\fi
+\sbox{\CoverStudentsBox}{%
+  \begin{tabular}[t]{@{}>{\RaggedRight\arraybackslash}p{\CoverNameWidth}@{\hspace{1em}}r@{}}
+    \ReportStudentRows
+  \end{tabular}}
+\setlength{\CoverInfoWidth}{\wd\CoverStudentsBox}
+\CoverMeasureInfo{\Supervisor}
+\CoverMeasureInfo{\Instructor}
+\ifdim\CoverInfoWidth>110mm\setlength{\CoverInfoWidth}{110mm}\fi
+\begin{tabular}{@{}>{\bfseries}r@{\hspace{.6em}}>{\RaggedRight\arraybackslash}p{\CoverInfoWidth}@{}}
+SUPERVISOR: & \Supervisor\\
+\multicolumn{2}{c}{\textbf{* * *}}\\
+\ifdefempty{\Instructor}{}{INSTRUCTOR(S): & \Instructor\\}
+\ReportStudentLabel: & \usebox{\CoverStudentsBox}\\
+\end{tabular}\par}
 \CoverGap{17mm}{10mm}
 {\fontsize{15}{18}\selectfont\ReportLocation, \ReportDate\par}
 \vspace{5mm}

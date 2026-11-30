@@ -59,23 +59,30 @@
 \newcounter{reportstudents}
 \newcommand{\ReportAuthor}{}
 \newcommand{\ReportStudentRows}{}
-\newcommand{\ReportStudentLabel}{%
-  \ifnum\value{reportstudents}=1
-    STUDENT%
-  \else
-    STUDENTS%
-  \fi}
+\newcommand{\ReportStudentNames}{}
+\newcommand{\ReportStudentLabel}{\ifnum\value{reportstudents}=1 STUDENT\else STUDENTS\fi}
 \newcommand{\Student}[2]{%
-  \ifnum\value{reportstudents}=0
-    \appto\ReportStudentRows{\ReportStudentLabel: &}%
-  \else
-    \appto\ReportStudentRows{&}%
+  \ifnum\value{reportstudents}>0
     \appto\ReportAuthor{; }%
   \fi
-  \appto\ReportStudentRows{#1 & #2\\}%
   \appto\ReportAuthor{#1}%
+  \appto\ReportStudentNames{\CoverMeasureName{#1}}%
+  \appto\ReportStudentRows{#1 & #2\\}%
   \stepcounter{reportstudents}}
-\ReportAuthors
+\newlength{\CoverNameWidth}
+\newlength{\CoverInfoWidth}
+\newlength{\CoverMeasureWidth}
+\newsavebox{\CoverStudentsBox}
+\newcommand{\CoverMeasureName}[1]{%
+  \settowidth{\CoverMeasureWidth}{#1}%
+  \ifdim\CoverMeasureWidth>\CoverNameWidth
+    \setlength{\CoverNameWidth}{\CoverMeasureWidth}%
+  \fi}
+\newcommand{\CoverMeasureInfo}[1]{%
+  \settowidth{\CoverMeasureWidth}{#1}%
+  \ifdim\CoverMeasureWidth>\CoverInfoWidth
+    \setlength{\CoverInfoWidth}{\CoverMeasureWidth}%
+  \fi}
 
 \makeatletter
 \patchcmd{\@dottedtocline}{\rightskip \@tocrmarg \parfillskip -\rightskip}{\rightskip \@tocrmarg plus 1fil\parfillskip -\@tocrmarg}{}{}
