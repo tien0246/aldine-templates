@@ -1,6 +1,7 @@
 # HCMUT CSE — Academic Report
 
-1. Edit `metadata.tex`, then write in `contents/`. Rename, add or remove chapters in `main.tex` as needed. For a Vietnamese report, set `ReportLanguage` to `vietnamese` and write chapter titles in Vietnamese. Clear cached build files when switching the language (Aldine: recompile from scratch; local: `latexmk -C`).
+1. Edit `metadata.tex`, then write in `contents/`. Rename, add or remove chapters in `main.tex` as needed. All report labels are in English; Vietnamese text can be entered directly.
+   Add one `\Student{name}{ID}` per author inside `\ReportAuthors` in `metadata.tex`. Names and IDs appear in separate aligned columns; all names are included in PDF author metadata.
 2. Use pdfLaTeX with Biber (`latexmk -pdf main.tex`). Aldine compiler needs the Vietnamese and CJK font packages (full TeX Live image).
 3. Connect Zotero in Aldine and sync to `zotero.bib`. Add citations with `\cite{key}`. Use `references.bib` for manual entries, without duplicate keys. If Aldine requires creating the sync file, delete the empty `zotero.bib` first.
 4. Write Vietnamese directly in UTF-8. For occasional Chinese use `\zhHans{计算机}` or `\zhHant{電腦}`. Common Chinese characters also work directly in the main document and bibliography. Rare glyphs and Chinese inside `lstlisting` are not guaranteed with pdfLaTeX.

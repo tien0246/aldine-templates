@@ -6,6 +6,7 @@
   \draw[line width=1.5pt] ($(current page.north west)+(0.45in,-0.55in)$)
     rectangle ($(current page.south east)+(-0.45in,0.55in)$);
 \end{tikzpicture}
+\newcommand{\CoverGap}[2]{\ifnum\value{reportstudents}>3\vspace{#2}\else\vspace{#1}\fi}
 \begin{singlespace}
 \centering
 \vspace*{-5mm}
@@ -13,24 +14,24 @@
 \Institution\par\vspace{2mm}
 \University\par\vspace{2mm}
 \Faculty\par}
-\vspace{19mm}
+\CoverGap{19mm}{12mm}
 \includegraphics[width=4cm]{images/hcmut.png}\par
-\vspace{17mm}
+\CoverGap{17mm}{10mm}
 {\fontsize{15}{18}\selectfont\bfseries\MakeUppercase{\ReportType}\par}
-\vspace{16mm}
+\CoverGap{16mm}{10mm}
 {\setstretch{1.5}\fontsize{18}{25}\selectfont\bfseries\MakeUppercase{\ReportTitle}\par}
 \vspace{4mm}
-{\fontsize{14}{18}\selectfont\ReportText{Major}{Ngành}: \Major\par}
+{\fontsize{14}{18}\selectfont Major: \Major\par}
 \vfill
 {\fontsize{14}{18}\selectfont
 \renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash\bfseries}p{49mm}Y@{}}
-\ReportText{SUPERVISOR}{GV HƯỚNG DẪN}: & \Supervisor\\
-\multicolumn{2}{c}{\textbf{* * *}}\\
-\ifdefempty{\Instructor}{}{\ReportText{INSTRUCTOR(S)}{GV HỖ TRỢ}: & \Instructor\\}
-\ReportText{STUDENT}{SINH VIÊN}: & \ReportAuthor\ifdefempty{\StudentID}{}{ (\StudentID)}\\
+\begin{tabularx}{\textwidth}{@{}>{\raggedleft\arraybackslash\bfseries}p{49mm}Yr@{}}
+SUPERVISOR: & \multicolumn{2}{>{\RaggedRight\arraybackslash}p{\dimexpr\textwidth-49mm-2\tabcolsep\relax}@{}}{\Supervisor}\\
+\multicolumn{3}{c}{\textbf{* * *}}\\
+\ifdefempty{\Instructor}{}{INSTRUCTOR(S): & \multicolumn{2}{>{\RaggedRight\arraybackslash}p{\dimexpr\textwidth-49mm-2\tabcolsep\relax}@{}}{\Instructor}\\}
+\ReportStudentRows
 \end{tabularx}\par}
-\vspace{17mm}
+\CoverGap{17mm}{10mm}
 {\fontsize{15}{18}\selectfont\ReportLocation, \ReportDate\par}
 \vspace{5mm}
 \end{singlespace}

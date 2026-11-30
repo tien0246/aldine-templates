@@ -1,4 +1,4 @@
-# HCMUT CSE — Academic Report (v1.2)
+# HCMUT CSE — Academic Report (v1.4)
 
 Upload the `templates/` directory to your Git repository. In Aldine, register its HTTPS clone URL, branch and template path `templates` under Personal templates, then select HCMUT CSE — Academic Report in New Project. For existing repositories, replace the previous `templates/hcmut-capstone/` directory instead of merging files.
 
