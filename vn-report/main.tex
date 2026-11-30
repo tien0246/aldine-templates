@@ -1,0 +1,38 @@
+% Khung chính của báo cáo. Muốn thêm chương: tạo file mới trong contents/ rồi thêm dòng \input phía dưới.
+\documentclass[a4paper,12pt]{report}
+\usepackage{iftex}
+\ifPDFTeX\else
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif}[Extension=.ttf, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\fi
+\linespread{1.5}
+
+\input{style}
+
+% Hỗ trợ tiếng Việt. Nếu viết 100% tiếng Anh thì xóa dòng dưới.
+\usepackage[utf8]{vietnam}
+% \addbibresource{references.bib}
+\addbibresource{zotero.bib}
+
+\begin{document}
+
+\input{contents/bia}
+
+\input{contents/tom-tat}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% Hướng dẫn cho người mới. Xóa dòng dưới khi bắt đầu viết thật.
+\input{contents/00-huong-dan}
+
+\input{contents/chuong-1-gioi-thieu}
+\input{contents/chuong-2-noi-dung}
+\input{contents/chuong-3-ket-qua}
+\input{contents/chuong-4-ket-luan}
+
+\printbibliography
+
+\end{document}
+
