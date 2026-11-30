@@ -12,6 +12,6 @@ This is based on the supplied HCMUT report, not an officially certified institut
 
 - Đã list qua `TEMPLATE_REPOS` trong docker-compose, mọi account thấy trong
   gallery dưới nhãn **Mẫu tiếng Việt**.
-- Layout flat: thư mục template nằm ngay gốc repo (`hcmut-capstone/`).
+- Layout flat: thư mục template nằm ngay gốc repo (`capstone/`).
 - Sửa template: commit + push vào đây → Aldine tự refresh trong ~10 phút, hoặc
   bấm **Refresh templates** trong hộp thoại New project.
